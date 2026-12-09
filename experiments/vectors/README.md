@@ -55,7 +55,7 @@ The reports say what each experiment does and does not show. The first run holds
 
 ## Website integration
 
-The page is entry 04 of Learning Machines, at `stethem.com/learning-machines/vectors/`. Its words and drawings live outside this repo. The page quotes figures from the reports and result files in this folder and loads nothing from here when it runs.
+The page is entry 04 of Learning Machines, at `stethem.com/learning-machines/vectors/`. It is not yet published. Its words and drawings live outside this repo. The page quotes figures from the reports and result files in this folder and loads nothing from here when it runs.
 
 ## Sources and license
 
