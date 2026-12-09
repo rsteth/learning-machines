@@ -22,6 +22,8 @@ These entries are teaching illustrations, not actual model experiments or benchm
 
 Each experiment gets its own folder, runnable entry point, assumptions, sources and tests. No shared framework is required.
 
+Every entry follows the [standards](STANDARDS.md) for its page and for its folder here.
+
 ## License
 
 Original mechanics, tests, synthetic fixtures and documentation are [MIT licensed](LICENSE). The three copied upstream JSON snapshots retain Apache-2.0 licensing and are explicitly excluded from MIT; see [third-party notices](THIRD_PARTY_NOTICES.md) for attribution, license texts and provenance.
