@@ -18,13 +18,13 @@ Each entry is one of two kinds, and several rules below depend on which:
 ### Sections
 
 4. Every section has a number and a title. Numbers start at 01.
-5. Every page has a bar of section links under the header, or under the hero figure if there is one. It lists every numbered section, each as `NN / short label`, and stays at the top of the screen while the page scrolls.
-6. A page's own script may mark the link of the section being read. No page has a second bar of its own.
+5. Every page has section links under the header, or under the hero figure if there is one. They list every numbered section, each as `NN / short label`. On a screen narrower than 1440px they are a bar that stays at the top while the page scrolls; from 1440px they stand in the left margin, in view while the page scrolls.
+6. The link of the section being read is marked, by one script shared by every page. No page has a second bar of its own.
 
 ### Width
 
 7. The main column is at most 1000px wide.
-8. The header, text, figures, tables and panels all fill the column. Nothing is capped narrower.
+8. The header, figures, controls and panels fill the column. The text an article is written in (paragraphs, headings, lists, tables and notes) sits in a column at most 700px wide, centred in it.
 9. Inside a panel, a drawing may sit beside its numbers or equations on a wide screen. On a narrow screen they stack, and each fills the panel.
 
 ### Figures
