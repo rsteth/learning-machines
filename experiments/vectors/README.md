@@ -1,4 +1,4 @@
-# 04 / Can LLMs talk to each other in vectors?
+# 04 / Can language models speak in shapes?
 
 Measured experiment. Two small frozen models on a Mac hand work to each other as vectors instead of words. What got through, how fast, and where words still win.
 

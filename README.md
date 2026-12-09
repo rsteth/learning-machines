@@ -9,7 +9,7 @@ Small, self-contained experiments for understanding machine learning. Mechanics 
 
 3. [How many dimensions does a movement need?](experiments/manifolds/README.md) — rigid bimanual constraints, cost fields and a fitted skill representation.
 
-4. [Can LLMs talk to each other in vectors?](experiments/vectors/README.md) — two frozen models hand work to each other as vectors instead of words. A measured experiment.
+4. [Can language models speak in shapes?](experiments/vectors/README.md) — two frozen models hand work to each other as vectors instead of words. A measured experiment.
 
 Studies 1 to 3 require Node.js 18 or newer, with no dependencies or model downloads. Study 4 needs Python 3.11, PyTorch and about 3.8 GB of model weights; its [README](experiments/vectors/README.md) has the commands.
 

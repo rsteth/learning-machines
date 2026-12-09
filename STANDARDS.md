@@ -18,8 +18,8 @@ Each entry is one of two kinds, and several rules below depend on which:
 ### Sections
 
 4. Every section has a number and a title. Numbers start at 01.
-5. Every page has a row of section links under the header. It lists every numbered section, each as `NN / short label`.
-6. A control that steps through a demo, such as the step bar on the tokens page, is part of that demo and does not replace the section links.
+5. Every page has a bar of section links under the header, or under the hero figure if there is one. It lists every numbered section, each as `NN / short label`, and stays at the top of the screen while the page scrolls.
+6. A page's own script may mark the link of the section being read. No page has a second bar of its own.
 
 ### Width
 
