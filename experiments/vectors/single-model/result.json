@@ -1,0 +1,3108 @@
+{
+  "device": "mps",
+  "dtype": "torch.float16",
+  "n": 48,
+  "seed": 92741,
+  "qwen_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "source_sha256": "b2e95961b0c58ba2a65a198e286b5dfd84726411870ea8762758ad7b5a833bfa",
+  "task": "synthetic directed-cycle following; eight candidates",
+  "calibration": "no weights fitted; feedback matched to embedding RMS",
+  "metrics": {
+    "direct": {
+      "correct": 3,
+      "n": 48,
+      "ci95": [
+        0.0,
+        0.125
+      ],
+      "mean_batch_ms": 363.8303264354666,
+      "by_hop": {
+        "2": 2,
+        "3": 0,
+        "4": 1
+      }
+    },
+    "filler4": {
+      "correct": 2,
+      "n": 48,
+      "ci95": [
+        0.0,
+        0.10416666666666667
+      ],
+      "mean_batch_ms": 971.1697914948066,
+      "by_hop": {
+        "2": 1,
+        "3": 0,
+        "4": 1
+      }
+    },
+    "text4": {
+      "correct": 6,
+      "n": 48,
+      "ci95": [
+        0.041666666666666664,
+        0.22916666666666666
+      ],
+      "mean_batch_ms": 1040.7131037985284,
+      "by_hop": {
+        "2": 4,
+        "3": 1,
+        "4": 1
+      }
+    },
+    "latent4": {
+      "correct": 4,
+      "n": 48,
+      "ci95": [
+        0.020833333333333332,
+        0.16666666666666666
+      ],
+      "mean_batch_ms": 941.8869305712482,
+      "by_hop": {
+        "2": 1,
+        "3": 0,
+        "4": 3
+      }
+    },
+    "noise4": {
+      "correct": 3,
+      "n": 48,
+      "ci95": [
+        0.0,
+        0.14583333333333334
+      ],
+      "mean_batch_ms": 931.8978749215603,
+      "by_hop": {
+        "2": 1,
+        "3": 0,
+        "4": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nD -> C\nH -> D\nC -> E\nG -> A\nB -> F\nF -> H\nA -> B\nE -> G\nStart at F. Make exactly 2 moves.\nWorking memory:",
+      "gold": "D",
+      "hops": 2,
+      "path": [
+        "F",
+        "H",
+        "D"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "B",
+          "margin": 0.84375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "B",
+          "margin": 0.65625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "B",
+          "margin": 0.484375,
+          "generated_text": " 2 moves.",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.02734375,
+          "generated_text": "",
+          "activation_rms": [
+            5.22540283203125,
+            4.846096992492676,
+            4.764444351196289,
+            4.378246307373047
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "B",
+          "margin": 0.6953125,
+          "generated_text": "",
+          "activation_rms": [
+            5.22540283203125,
+            3.2757771015167236,
+            3.245983362197876,
+            2.93673038482666
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nF -> G\nC -> B\nG -> D\nA -> C\nD -> A\nB -> E\nH -> F\nE -> H\nStart at D. Make exactly 2 moves.\nWorking memory:",
+      "gold": "C",
+      "hops": 2,
+      "path": [
+        "D",
+        "A",
+        "C"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.078125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "A",
+          "margin": 0.546875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "A",
+          "margin": 0.640625,
+          "generated_text": " D -> A ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.14453125,
+          "generated_text": "",
+          "activation_rms": [
+            5.177794933319092,
+            4.79414701461792,
+            4.66614294052124,
+            4.220546722412109
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "A",
+          "margin": 0.03125,
+          "generated_text": "",
+          "activation_rms": [
+            5.177794933319092,
+            5.3343610763549805,
+            2.608718156814575,
+            2.7620463371276855
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nC -> B\nD -> E\nE -> A\nB -> G\nH -> D\nF -> C\nG -> H\nA -> F\nStart at A. Make exactly 2 moves.\nWorking memory:",
+      "gold": "C",
+      "hops": 2,
+      "path": [
+        "A",
+        "F",
+        "C"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.46875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "F",
+          "margin": 0.15625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.125,
+          "generated_text": " 2 moves.",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.3046875,
+          "generated_text": "",
+          "activation_rms": [
+            5.301224231719971,
+            4.803326606750488,
+            4.587183475494385,
+            4.142282485961914
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "H",
+          "margin": 0.1875,
+          "generated_text": "",
+          "activation_rms": [
+            5.301224231719971,
+            2.996851921081543,
+            3.8639001846313477,
+            4.996060371398926
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nD -> F\nC -> A\nA -> G\nG -> D\nF -> H\nB -> C\nH -> E\nE -> B\nStart at A. Make exactly 2 moves.\nWorking memory:",
+      "gold": "D",
+      "hops": 2,
+      "path": [
+        "A",
+        "G",
+        "D"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "E",
+          "margin": 0.6875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.484375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 2.046875,
+          "generated_text": " A -> G ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.17578125,
+          "generated_text": "",
+          "activation_rms": [
+            5.236401557922363,
+            4.831941604614258,
+            4.662135124206543,
+            4.229307174682617
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "E",
+          "margin": 0.046875,
+          "generated_text": "",
+          "activation_rms": [
+            5.236401557922363,
+            3.547267198562622,
+            3.1393370628356934,
+            3.0528223514556885
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nC -> G\nB -> C\nE -> H\nG -> F\nH -> D\nD -> B\nF -> A\nA -> E\nStart at E. Make exactly 2 moves.\nWorking memory:",
+      "gold": "D",
+      "hops": 2,
+      "path": [
+        "E",
+        "H",
+        "D"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "A",
+          "margin": 0.625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "A",
+          "margin": 0.609375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "D",
+          "margin": 1.15625,
+          "generated_text": " E -> H ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.93359375,
+          "generated_text": "",
+          "activation_rms": [
+            5.288830757141113,
+            4.9026923179626465,
+            4.771656036376953,
+            4.370719909667969
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "A",
+          "margin": 0.25,
+          "generated_text": "",
+          "activation_rms": [
+            5.288830757141113,
+            3.598029851913452,
+            3.1873061656951904,
+            2.9412906169891357
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nG -> C\nA -> G\nB -> H\nE -> D\nD -> A\nF -> E\nC -> B\nH -> F\nStart at E. Make exactly 2 moves.\nWorking memory:",
+      "gold": "A",
+      "hops": 2,
+      "path": [
+        "E",
+        "D",
+        "A"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.171875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "F",
+          "margin": 0.203125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "A",
+          "margin": 0.0,
+          "generated_text": " E -> D ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.9296875,
+          "generated_text": "",
+          "activation_rms": [
+            5.260704040527344,
+            4.873324394226074,
+            4.7490434646606445,
+            4.3457441329956055
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "B",
+          "margin": 0.078125,
+          "generated_text": "",
+          "activation_rms": [
+            5.260704040527344,
+            3.313513994216919,
+            2.9945859909057617,
+            2.8012921810150146
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nD -> H\nF -> B\nB -> A\nC -> E\nE -> G\nG -> F\nA -> D\nH -> C\nStart at E. Make exactly 2 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 2,
+      "path": [
+        "E",
+        "G",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.03125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.84375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 0.3125,
+          "generated_text": " E -> G ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.859375,
+          "generated_text": "",
+          "activation_rms": [
+            5.257184982299805,
+            4.897919654846191,
+            4.766142845153809,
+            4.363512992858887
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "G",
+          "margin": 0.09375,
+          "generated_text": "",
+          "activation_rms": [
+            5.257184982299805,
+            3.153259038925171,
+            2.521359443664551,
+            2.7573721408843994
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nH -> G\nG -> B\nF -> C\nC -> H\nE -> F\nD -> A\nA -> E\nB -> D\nStart at A. Make exactly 2 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 2,
+      "path": [
+        "A",
+        "E",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "E",
+          "margin": 0.34375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "E",
+          "margin": 0.328125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "E",
+          "margin": 1.3125,
+          "generated_text": " A -> E ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.12890625,
+          "generated_text": "",
+          "activation_rms": [
+            5.276949882507324,
+            4.860307693481445,
+            4.73449182510376,
+            4.316640377044678
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "E",
+          "margin": 0.0625,
+          "generated_text": "",
+          "activation_rms": [
+            5.276949882507324,
+            3.39471435546875,
+            3.146707773208618,
+            3.0684993267059326
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nB -> F\nE -> D\nC -> E\nA -> G\nH -> C\nG -> B\nF -> H\nD -> A\nStart at C. Make exactly 2 moves.\nWorking memory:",
+      "gold": "D",
+      "hops": 2,
+      "path": [
+        "C",
+        "E",
+        "D"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "H",
+          "margin": 0.40625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.328125,
+          "generated_text": " C -> E ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.984375,
+          "generated_text": "",
+          "activation_rms": [
+            5.2308244705200195,
+            4.889148712158203,
+            4.7688679695129395,
+            4.345221996307373
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "G",
+          "margin": 0.140625,
+          "generated_text": "",
+          "activation_rms": [
+            5.2308244705200195,
+            3.0280239582061768,
+            2.9457030296325684,
+            3.6109092235565186
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nH -> E\nB -> D\nE -> G\nA -> F\nF -> C\nC -> B\nD -> H\nG -> A\nStart at H. Make exactly 2 moves.\nWorking memory:",
+      "gold": "G",
+      "hops": 2,
+      "path": [
+        "H",
+        "E",
+        "G"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "A",
+          "margin": 0.1875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "B",
+          "margin": 0.0,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "C",
+          "margin": 0.515625,
+          "generated_text": " H -> E ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 0.7265625,
+          "generated_text": "",
+          "activation_rms": [
+            5.207273483276367,
+            4.902513027191162,
+            4.86008882522583,
+            4.602856159210205
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "B",
+          "margin": 0.109375,
+          "generated_text": "",
+          "activation_rms": [
+            5.207273483276367,
+            5.486484050750732,
+            5.397585391998291,
+            3.1296300888061523
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nE -> B\nH -> F\nA -> E\nC -> H\nG -> D\nD -> C\nF -> A\nB -> G\nStart at A. Make exactly 2 moves.\nWorking memory:",
+      "gold": "B",
+      "hops": 2,
+      "path": [
+        "A",
+        "E",
+        "B"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "B",
+          "margin": 0.0625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.203125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 1.140625,
+          "generated_text": " A -> E ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.10546875,
+          "generated_text": "",
+          "activation_rms": [
+            5.278560161590576,
+            4.881616592407227,
+            4.707192420959473,
+            4.276946544647217
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "C",
+          "margin": 0.15625,
+          "generated_text": "",
+          "activation_rms": [
+            5.278560161590576,
+            3.07883620262146,
+            3.525209903717041,
+            3.430621862411499
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nH -> E\nF -> C\nB -> A\nD -> F\nG -> H\nA -> D\nC -> G\nE -> B\nStart at A. Make exactly 2 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 2,
+      "path": [
+        "A",
+        "D",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "E",
+          "margin": 0.203125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "D",
+          "margin": 0.09375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "D",
+          "margin": 0.59375,
+          "generated_text": " A -> D ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.1875,
+          "generated_text": "",
+          "activation_rms": [
+            5.261996269226074,
+            4.84422492980957,
+            4.652820110321045,
+            4.210291862487793
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "E",
+          "margin": 0.25,
+          "generated_text": "",
+          "activation_rms": [
+            5.261996269226074,
+            2.6831655502319336,
+            2.171649694442749,
+            3.4512126445770264
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nC -> A\nD -> C\nH -> F\nA -> B\nE -> H\nB -> G\nG -> E\nF -> D\nStart at A. Make exactly 2 moves.\nWorking memory:",
+      "gold": "G",
+      "hops": 2,
+      "path": [
+        "A",
+        "B",
+        "G"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "G",
+          "margin": 0.21875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.34375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 0.484375,
+          "generated_text": " 2 moves.",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.16015625,
+          "generated_text": "",
+          "activation_rms": [
+            5.327831745147705,
+            4.85176420211792,
+            4.678743839263916,
+            4.269484996795654
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "B",
+          "margin": 0.0234375,
+          "generated_text": "",
+          "activation_rms": [
+            5.327831745147705,
+            3.000246047973633,
+            2.627271890640259,
+            2.5385963916778564
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nH -> A\nB -> C\nC -> H\nE -> D\nG -> B\nA -> F\nD -> G\nF -> E\nStart at H. Make exactly 2 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 2,
+      "path": [
+        "H",
+        "A",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "E",
+          "margin": 0.625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "E",
+          "margin": 0.109375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "F",
+          "margin": 0.25,
+          "generated_text": " H -> A ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.5390625,
+          "generated_text": "",
+          "activation_rms": [
+            5.213588237762451,
+            4.855217456817627,
+            4.787712574005127,
+            4.421432971954346
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "F",
+          "margin": 0.0703125,
+          "generated_text": "",
+          "activation_rms": [
+            5.213588237762451,
+            2.865018606185913,
+            3.3074393272399902,
+            3.1383817195892334
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nD -> H\nF -> G\nG -> E\nB -> F\nE -> C\nH -> B\nC -> A\nA -> D\nStart at G. Make exactly 2 moves.\nWorking memory:",
+      "gold": "C",
+      "hops": 2,
+      "path": [
+        "G",
+        "E",
+        "C"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "A",
+          "margin": 0.453125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "E",
+          "margin": 0.625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "A",
+          "margin": 0.0,
+          "generated_text": " G -> H ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.1640625,
+          "generated_text": "",
+          "activation_rms": [
+            5.2250189781188965,
+            4.823032855987549,
+            4.727639198303223,
+            4.285560607910156
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "A",
+          "margin": 0.4296875,
+          "generated_text": "",
+          "activation_rms": [
+            5.2250189781188965,
+            2.923827648162842,
+            2.9384219646453857,
+            3.060516357421875
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nB -> D\nG -> H\nH -> C\nE -> G\nA -> B\nF -> E\nC -> A\nD -> F\nStart at B. Make exactly 2 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 2,
+      "path": [
+        "B",
+        "D",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "C",
+          "margin": 0.078125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "C",
+          "margin": 0.4375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "C",
+          "margin": 0.140625,
+          "generated_text": " 2 moves.",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.20703125,
+          "generated_text": "",
+          "activation_rms": [
+            5.279830455780029,
+            4.795528888702393,
+            4.666839122772217,
+            4.222201824188232
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "C",
+          "margin": 0.1328125,
+          "generated_text": "",
+          "activation_rms": [
+            5.279830455780029,
+            2.9882447719573975,
+            3.005624532699585,
+            3.288328170776367
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nC -> B\nH -> D\nF -> C\nB -> G\nD -> F\nG -> A\nA -> E\nE -> H\nStart at E. Make exactly 3 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 3,
+      "path": [
+        "E",
+        "H",
+        "D",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "E",
+          "margin": 0.296875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "A",
+          "margin": 0.109375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.03125,
+          "generated_text": " 3 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.5546875,
+          "generated_text": "",
+          "activation_rms": [
+            5.33719539642334,
+            4.886776447296143,
+            4.806593418121338,
+            4.484343528747559
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "A",
+          "margin": 0.140625,
+          "generated_text": "",
+          "activation_rms": [
+            5.33719539642334,
+            2.779608964920044,
+            3.1991868019104004,
+            3.5157644748687744
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nE -> F\nC -> H\nD -> A\nH -> B\nA -> G\nG -> C\nF -> D\nB -> E\nStart at A. Make exactly 3 moves.\nWorking memory:",
+      "gold": "H",
+      "hops": 3,
+      "path": [
+        "A",
+        "G",
+        "C",
+        "H"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "G",
+          "margin": 0.53125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.96875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 0.953125,
+          "generated_text": " A -> G ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.109375,
+          "generated_text": "",
+          "activation_rms": [
+            5.2951507568359375,
+            4.869479656219482,
+            4.726174354553223,
+            4.298843860626221
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "G",
+          "margin": 0.9296875,
+          "generated_text": "",
+          "activation_rms": [
+            5.2951507568359375,
+            3.075122117996216,
+            2.720334529876709,
+            3.0481770038604736
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nB -> A\nE -> B\nD -> G\nA -> D\nF -> C\nG -> H\nH -> F\nC -> E\nStart at G. Make exactly 3 moves.\nWorking memory:",
+      "gold": "C",
+      "hops": 3,
+      "path": [
+        "G",
+        "H",
+        "F",
+        "C"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.5625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "H",
+          "margin": 0.796875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.671875,
+          "generated_text": " 3 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.19140625,
+          "generated_text": "",
+          "activation_rms": [
+            5.298032760620117,
+            4.831671714782715,
+            4.756829261779785,
+            4.344939231872559
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "H",
+          "margin": 0.1015625,
+          "generated_text": "",
+          "activation_rms": [
+            5.298032760620117,
+            5.097345352172852,
+            5.073549270629883,
+            3.166471481323242
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nH -> E\nB -> A\nG -> B\nE -> G\nC -> D\nD -> H\nF -> C\nA -> F\nStart at H. Make exactly 3 moves.\nWorking memory:",
+      "gold": "B",
+      "hops": 3,
+      "path": [
+        "H",
+        "E",
+        "G",
+        "B"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "F",
+          "margin": 0.265625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "F",
+          "margin": 0.203125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "F",
+          "margin": 0.4375,
+          "generated_text": " 3 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.3046875,
+          "generated_text": "",
+          "activation_rms": [
+            5.257331371307373,
+            4.878371715545654,
+            4.829967975616455,
+            4.514584541320801
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "F",
+          "margin": 0.046875,
+          "generated_text": "",
+          "activation_rms": [
+            5.257331371307373,
+            3.067363739013672,
+            3.09554123878479,
+            2.3406026363372803
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nH -> A\nG -> H\nB -> E\nF -> B\nC -> F\nE -> D\nA -> C\nD -> G\nStart at E. Make exactly 3 moves.\nWorking memory:",
+      "gold": "H",
+      "hops": 3,
+      "path": [
+        "E",
+        "D",
+        "G",
+        "H"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "G",
+          "margin": 0.90625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.265625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 0.5,
+          "generated_text": " 3 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.0859375,
+          "generated_text": "",
+          "activation_rms": [
+            5.3057780265808105,
+            4.890479564666748,
+            4.830508232116699,
+            4.565746307373047
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "G",
+          "margin": 0.578125,
+          "generated_text": "",
+          "activation_rms": [
+            5.3057780265808105,
+            3.1849279403686523,
+            2.998823642730713,
+            2.6973209381103516
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nE -> D\nG -> A\nH -> F\nC -> H\nA -> B\nF -> G\nB -> E\nD -> C\nStart at A. Make exactly 3 moves.\nWorking memory:",
+      "gold": "D",
+      "hops": 3,
+      "path": [
+        "A",
+        "B",
+        "E",
+        "D"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "E",
+          "margin": 0.03125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "E",
+          "margin": 0.15625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "E",
+          "margin": 0.109375,
+          "generated_text": " 3 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.234375,
+          "generated_text": "",
+          "activation_rms": [
+            5.296541213989258,
+            4.82954216003418,
+            4.647041320800781,
+            4.209793567657471
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "E",
+          "margin": 0.546875,
+          "generated_text": "",
+          "activation_rms": [
+            5.296541213989258,
+            3.5191190242767334,
+            3.0866827964782715,
+            3.9745426177978516
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nF -> D\nH -> F\nD -> E\nC -> G\nE -> A\nB -> H\nA -> C\nG -> B\nStart at C. Make exactly 3 moves.\nWorking memory:",
+      "gold": "H",
+      "hops": 3,
+      "path": [
+        "C",
+        "G",
+        "B",
+        "H"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "B",
+          "margin": 0.640625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "B",
+          "margin": 0.5625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "B",
+          "margin": 2.203125,
+          "generated_text": " C -> G ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 0.625,
+          "generated_text": "",
+          "activation_rms": [
+            5.194344520568848,
+            4.911964416503906,
+            4.8375654220581055,
+            4.612727165222168
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "B",
+          "margin": 0.5390625,
+          "generated_text": "",
+          "activation_rms": [
+            5.194344520568848,
+            4.580196380615234,
+            3.895751476287842,
+            3.1460156440734863
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nD -> E\nB -> D\nC -> H\nE -> A\nG -> F\nH -> G\nF -> B\nA -> C\nStart at E. Make exactly 3 moves.\nWorking memory:",
+      "gold": "H",
+      "hops": 3,
+      "path": [
+        "E",
+        "A",
+        "C",
+        "H"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "C",
+          "margin": 0.09375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "C",
+          "margin": 0.203125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.265625,
+          "generated_text": " E -> D ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.0859375,
+          "generated_text": "",
+          "activation_rms": [
+            5.264589309692383,
+            4.841001033782959,
+            4.7184247970581055,
+            4.2702317237854
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "A",
+          "margin": 0.1328125,
+          "generated_text": "",
+          "activation_rms": [
+            5.264589309692383,
+            3.7797582149505615,
+            3.1025938987731934,
+            3.3205463886260986
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nG -> H\nC -> E\nB -> F\nH -> C\nF -> A\nD -> B\nE -> D\nA -> G\nStart at F. Make exactly 3 moves.\nWorking memory:",
+      "gold": "H",
+      "hops": 3,
+      "path": [
+        "F",
+        "A",
+        "G",
+        "H"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "G",
+          "margin": 0.671875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.15625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 0.328125,
+          "generated_text": " 3 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.375,
+          "generated_text": "",
+          "activation_rms": [
+            5.246195316314697,
+            4.886751651763916,
+            4.841457843780518,
+            4.5270490646362305
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "G",
+          "margin": 0.15625,
+          "generated_text": "",
+          "activation_rms": [
+            5.246195316314697,
+            3.1299691200256348,
+            2.6776621341705322,
+            2.4434926509857178
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nF -> G\nD -> E\nE -> A\nC -> B\nH -> F\nG -> D\nA -> C\nB -> H\nStart at C. Make exactly 3 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 3,
+      "path": [
+        "C",
+        "B",
+        "H",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "H",
+          "margin": 0.40625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 2.5625,
+          "generated_text": " C -> B ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.765625,
+          "generated_text": "",
+          "activation_rms": [
+            5.181349754333496,
+            4.879727840423584,
+            4.78432035446167,
+            4.4336652755737305
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "H",
+          "margin": 0.296875,
+          "generated_text": "",
+          "activation_rms": [
+            5.181349754333496,
+            2.683621883392334,
+            2.524296283721924,
+            3.1524882316589355
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nC -> F\nA -> D\nF -> A\nE -> H\nB -> C\nD -> G\nH -> B\nG -> E\nStart at F. Make exactly 3 moves.\nWorking memory:",
+      "gold": "G",
+      "hops": 3,
+      "path": [
+        "F",
+        "A",
+        "D",
+        "G"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "B",
+          "margin": 0.046875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "E",
+          "margin": 0.046875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "B",
+          "margin": 0.25,
+          "generated_text": " 3 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.296875,
+          "generated_text": "",
+          "activation_rms": [
+            5.298976898193359,
+            4.886133670806885,
+            4.825868129730225,
+            4.537515640258789
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "B",
+          "margin": 0.078125,
+          "generated_text": "",
+          "activation_rms": [
+            5.298976898193359,
+            2.7621281147003174,
+            2.933844566345215,
+            3.8998863697052
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nC -> A\nB -> E\nD -> G\nG -> F\nE -> C\nF -> H\nH -> B\nA -> D\nStart at E. Make exactly 3 moves.\nWorking memory:",
+      "gold": "D",
+      "hops": 3,
+      "path": [
+        "E",
+        "C",
+        "A",
+        "D"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.203125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "B",
+          "margin": 0.0,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.671875,
+          "generated_text": " E -> C ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.953125,
+          "generated_text": "",
+          "activation_rms": [
+            5.290017127990723,
+            4.887692928314209,
+            4.771941661834717,
+            4.4052886962890625
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "B",
+          "margin": 0.015625,
+          "generated_text": "",
+          "activation_rms": [
+            5.290017127990723,
+            2.7214391231536865,
+            3.2687551975250244,
+            4.584165096282959
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nA -> B\nD -> A\nB -> F\nH -> C\nC -> E\nG -> D\nF -> H\nE -> G\nStart at D. Make exactly 3 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 3,
+      "path": [
+        "D",
+        "A",
+        "B",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "E",
+          "margin": 0.375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "H",
+          "margin": 0.109375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 0.03125,
+          "generated_text": " 3 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.3046875,
+          "generated_text": "",
+          "activation_rms": [
+            5.2718119621276855,
+            4.761921405792236,
+            4.673534870147705,
+            4.241649150848389
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "E",
+          "margin": 0.3359375,
+          "generated_text": "",
+          "activation_rms": [
+            5.2718119621276855,
+            2.438401699066162,
+            3.3913259506225586,
+            3.079435110092163
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nE -> C\nF -> H\nD -> A\nH -> E\nC -> B\nB -> D\nG -> F\nA -> G\nStart at G. Make exactly 3 moves.\nWorking memory:",
+      "gold": "E",
+      "hops": 3,
+      "path": [
+        "G",
+        "F",
+        "H",
+        "E"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "G",
+          "margin": 0.25,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.5625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 0.28125,
+          "generated_text": " 3 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.5703125,
+          "generated_text": "",
+          "activation_rms": [
+            5.270265102386475,
+            4.867793560028076,
+            4.816062927246094,
+            4.486227512359619
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "G",
+          "margin": 0.03125,
+          "generated_text": "",
+          "activation_rms": [
+            5.270265102386475,
+            2.4789440631866455,
+            2.5093562602996826,
+            2.030970573425293
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nE -> D\nB -> G\nA -> B\nH -> C\nC -> A\nD -> H\nF -> E\nG -> F\nStart at A. Make exactly 3 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 3,
+      "path": [
+        "A",
+        "B",
+        "G",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "C",
+          "margin": 0.03125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "C",
+          "margin": 0.421875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "C",
+          "margin": 0.671875,
+          "generated_text": " A -> B ->",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.1796875,
+          "generated_text": "",
+          "activation_rms": [
+            5.272732257843018,
+            4.828031539916992,
+            4.701345920562744,
+            4.254772663116455
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "C",
+          "margin": 0.125,
+          "generated_text": "",
+          "activation_rms": [
+            5.272732257843018,
+            5.127551555633545,
+            4.900957107543945,
+            2.6721560955047607
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nC -> B\nF -> A\nA -> E\nH -> G\nE -> D\nD -> C\nG -> F\nB -> H\nStart at B. Make exactly 3 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 3,
+      "path": [
+        "B",
+        "H",
+        "G",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.796875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "H",
+          "margin": 1.546875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 1.390625,
+          "generated_text": " 3 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.2421875,
+          "generated_text": "",
+          "activation_rms": [
+            5.30410623550415,
+            4.800273895263672,
+            4.642862796783447,
+            4.21823263168335
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "H",
+          "margin": 0.453125,
+          "generated_text": "",
+          "activation_rms": [
+            5.30410623550415,
+            3.5035436153411865,
+            3.122706890106201,
+            2.9617583751678467
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nA -> C\nH -> G\nB -> D\nD -> A\nE -> B\nF -> E\nC -> H\nG -> F\nStart at D. Make exactly 4 moves.\nWorking memory:",
+      "gold": "G",
+      "hops": 4,
+      "path": [
+        "D",
+        "A",
+        "C",
+        "H",
+        "G"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "C",
+          "margin": 0.0,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "A",
+          "margin": 0.203125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.15625,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.16796875,
+          "generated_text": "",
+          "activation_rms": [
+            5.284599304199219,
+            4.801306247711182,
+            4.72658109664917,
+            4.309863090515137
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "A",
+          "margin": 0.046875,
+          "generated_text": "",
+          "activation_rms": [
+            5.284599304199219,
+            3.255452871322632,
+            3.952353000640869,
+            2.6350979804992676
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nA -> F\nD -> B\nB -> G\nG -> H\nH -> E\nE -> C\nC -> A\nF -> D\nStart at B. Make exactly 4 moves.\nWorking memory:",
+      "gold": "C",
+      "hops": 4,
+      "path": [
+        "B",
+        "G",
+        "H",
+        "E",
+        "C"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.078125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.71875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.109375,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.16796875,
+          "generated_text": "",
+          "activation_rms": [
+            5.345427513122559,
+            4.825164318084717,
+            4.718192100524902,
+            4.304652214050293
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "G",
+          "margin": 0.15625,
+          "generated_text": "",
+          "activation_rms": [
+            5.345427513122559,
+            5.471152305603027,
+            2.867128372192383,
+            3.5311524868011475
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nE -> C\nC -> G\nB -> D\nH -> A\nD -> F\nG -> B\nA -> E\nF -> H\nStart at D. Make exactly 4 moves.\nWorking memory:",
+      "gold": "E",
+      "hops": 4,
+      "path": [
+        "D",
+        "F",
+        "H",
+        "A",
+        "E"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 1.0,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "H",
+          "margin": 0.125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.609375,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.984375,
+          "generated_text": "",
+          "activation_rms": [
+            5.2418904304504395,
+            4.849684238433838,
+            4.791703701019287,
+            4.409608364105225
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "H",
+          "margin": 0.25,
+          "generated_text": "",
+          "activation_rms": [
+            5.2418904304504395,
+            4.846719741821289,
+            5.034527778625488,
+            3.125169277191162
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nH -> B\nB -> D\nD -> G\nA -> E\nC -> F\nE -> C\nF -> H\nG -> A\nStart at B. Make exactly 4 moves.\nWorking memory:",
+      "gold": "E",
+      "hops": 4,
+      "path": [
+        "B",
+        "D",
+        "G",
+        "A",
+        "E"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.21875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "C",
+          "margin": 0.171875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.1875,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.18359375,
+          "generated_text": "",
+          "activation_rms": [
+            5.320374011993408,
+            4.842579364776611,
+            4.744325160980225,
+            4.31559944152832
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "C",
+          "margin": 0.265625,
+          "generated_text": "",
+          "activation_rms": [
+            5.320374011993408,
+            3.8369171619415283,
+            3.074911594390869,
+            3.033886432647705
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nG -> D\nA -> C\nF -> G\nD -> A\nC -> E\nH -> B\nE -> H\nB -> F\nStart at E. Make exactly 4 moves.\nWorking memory:",
+      "gold": "G",
+      "hops": 4,
+      "path": [
+        "E",
+        "H",
+        "B",
+        "F",
+        "G"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.171875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "H",
+          "margin": 0.640625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.625,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.7265625,
+          "generated_text": "",
+          "activation_rms": [
+            5.3525390625,
+            4.911041259765625,
+            4.805068016052246,
+            4.451874256134033
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "H",
+          "margin": 0.421875,
+          "generated_text": "",
+          "activation_rms": [
+            5.3525390625,
+            3.0386202335357666,
+            3.2174718379974365,
+            2.9359371662139893
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nB -> D\nD -> E\nA -> C\nF -> A\nG -> B\nC -> H\nE -> F\nH -> G\nStart at B. Make exactly 4 moves.\nWorking memory:",
+      "gold": "A",
+      "hops": 4,
+      "path": [
+        "B",
+        "D",
+        "E",
+        "F",
+        "A"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.9375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "H",
+          "margin": 1.0,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 0.921875,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.30078125,
+          "generated_text": "",
+          "activation_rms": [
+            5.322406768798828,
+            4.773501396179199,
+            4.623208999633789,
+            4.183653354644775
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "H",
+          "margin": 0.9140625,
+          "generated_text": "",
+          "activation_rms": [
+            5.322406768798828,
+            5.073025703430176,
+            5.454807281494141,
+            3.0172924995422363
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nF -> H\nC -> F\nD -> G\nA -> B\nG -> C\nB -> E\nH -> A\nE -> D\nStart at E. Make exactly 4 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 4,
+      "path": [
+        "E",
+        "D",
+        "G",
+        "C",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "B",
+          "margin": 0.03125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "D",
+          "margin": 0.359375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "B",
+          "margin": 0.046875,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.2578125,
+          "generated_text": "",
+          "activation_rms": [
+            5.332101821899414,
+            4.904765605926514,
+            4.8229570388793945,
+            4.543814659118652
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "B",
+          "margin": 0.5546875,
+          "generated_text": "",
+          "activation_rms": [
+            5.332101821899414,
+            2.7816195487976074,
+            2.857414722442627,
+            2.97932767868042
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nB -> F\nE -> B\nC -> H\nF -> D\nH -> A\nA -> E\nD -> G\nG -> C\nStart at A. Make exactly 4 moves.\nWorking memory:",
+      "gold": "D",
+      "hops": 4,
+      "path": [
+        "A",
+        "E",
+        "B",
+        "F",
+        "D"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "G",
+          "margin": 0.140625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "C",
+          "margin": 0.171875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 0.015625,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.19140625,
+          "generated_text": "",
+          "activation_rms": [
+            5.353851795196533,
+            4.847268104553223,
+            4.73015832901001,
+            4.287048816680908
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "G",
+          "margin": 0.203125,
+          "generated_text": "",
+          "activation_rms": [
+            5.353851795196533,
+            4.817711353302002,
+            4.5147294998168945,
+            2.65274715423584
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nB -> C\nE -> A\nC -> D\nF -> H\nD -> E\nH -> G\nG -> B\nA -> F\nStart at E. Make exactly 4 moves.\nWorking memory:",
+      "gold": "G",
+      "hops": 4,
+      "path": [
+        "E",
+        "A",
+        "F",
+        "H",
+        "G"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "G",
+          "margin": 0.46875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.03125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 0.046875,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.05859375,
+          "generated_text": "",
+          "activation_rms": [
+            5.337260723114014,
+            4.857284069061279,
+            4.7349019050598145,
+            4.316634654998779
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "G",
+          "margin": 0.0703125,
+          "generated_text": "",
+          "activation_rms": [
+            5.337260723114014,
+            2.774810552597046,
+            2.6090266704559326,
+            2.585573196411133
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nA -> C\nH -> A\nB -> G\nG -> H\nC -> E\nF -> B\nE -> D\nD -> F\nStart at E. Make exactly 4 moves.\nWorking memory:",
+      "gold": "G",
+      "hops": 4,
+      "path": [
+        "E",
+        "D",
+        "F",
+        "B",
+        "G"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "D",
+          "margin": 0.359375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "D",
+          "margin": 0.375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "D",
+          "margin": 0.1875,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.15625,
+          "generated_text": "",
+          "activation_rms": [
+            5.358246803283691,
+            4.849648952484131,
+            4.74671745300293,
+            4.36440372467041
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "D",
+          "margin": 0.3203125,
+          "generated_text": "",
+          "activation_rms": [
+            5.358246803283691,
+            4.286465644836426,
+            2.5388340950012207,
+            3.722592830657959
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nE -> H\nH -> D\nA -> F\nF -> B\nD -> G\nB -> C\nG -> A\nC -> E\nStart at E. Make exactly 4 moves.\nWorking memory:",
+      "gold": "A",
+      "hops": 4,
+      "path": [
+        "E",
+        "H",
+        "D",
+        "G",
+        "A"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "C",
+          "margin": 0.5,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "C",
+          "margin": 0.015625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "C",
+          "margin": 0.46875,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.4453125,
+          "generated_text": "",
+          "activation_rms": [
+            5.332070827484131,
+            4.884008884429932,
+            4.8077006340026855,
+            4.516659259796143
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "A",
+          "margin": 0.296875,
+          "generated_text": "",
+          "activation_rms": [
+            5.332070827484131,
+            4.298693656921387,
+            3.250458240509033,
+            3.1220266819000244
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nH -> F\nD -> G\nF -> D\nB -> E\nE -> A\nC -> B\nA -> H\nG -> C\nStart at A. Make exactly 4 moves.\nWorking memory:",
+      "gold": "G",
+      "hops": 4,
+      "path": [
+        "A",
+        "H",
+        "F",
+        "D",
+        "G"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 1.5625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "H",
+          "margin": 1.578125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "H",
+          "margin": 1.921875,
+          "generated_text": " 1\n1",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.24609375,
+          "generated_text": "",
+          "activation_rms": [
+            5.324981689453125,
+            4.831560134887695,
+            4.71466588973999,
+            4.279932498931885
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "H",
+          "margin": 1.3046875,
+          "generated_text": "",
+          "activation_rms": [
+            5.324981689453125,
+            4.49522590637207,
+            2.5496747493743896,
+            3.0691416263580322
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nF -> G\nA -> C\nH -> A\nD -> B\nE -> D\nB -> H\nG -> E\nC -> F\nStart at E. Make exactly 4 moves.\nWorking memory:",
+      "gold": "A",
+      "hops": 4,
+      "path": [
+        "E",
+        "D",
+        "B",
+        "H",
+        "A"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "B",
+          "margin": 0.03125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "F",
+          "margin": 0.46875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "F",
+          "margin": 0.46875,
+          "generated_text": " 4 moves\n",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.07421875,
+          "generated_text": "",
+          "activation_rms": [
+            5.315141201019287,
+            4.853867053985596,
+            4.731725215911865,
+            4.325210094451904
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "F",
+          "margin": 0.0625,
+          "generated_text": "",
+          "activation_rms": [
+            5.315141201019287,
+            2.5544419288635254,
+            3.0905818939208984,
+            2.6594560146331787
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nA -> C\nG -> H\nB -> A\nD -> B\nH -> D\nE -> F\nF -> G\nC -> E\nStart at E. Make exactly 4 moves.\nWorking memory:",
+      "gold": "D",
+      "hops": 4,
+      "path": [
+        "E",
+        "F",
+        "G",
+        "H",
+        "D"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "G",
+          "margin": 0.171875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "G",
+          "margin": 0.03125,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "F",
+          "margin": 0.015625,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.20703125,
+          "generated_text": "",
+          "activation_rms": [
+            5.346747875213623,
+            4.84816837310791,
+            4.744943618774414,
+            4.307507038116455
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "F",
+          "margin": 0.25,
+          "generated_text": "",
+          "activation_rms": [
+            5.346747875213623,
+            5.61265230178833,
+            2.8889386653900146,
+            3.5924551486968994
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nH -> E\nF -> D\nD -> C\nC -> H\nB -> A\nG -> B\nE -> G\nA -> F\nStart at B. Make exactly 4 moves.\nWorking memory:",
+      "gold": "C",
+      "hops": 4,
+      "path": [
+        "B",
+        "A",
+        "F",
+        "D",
+        "C"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "A",
+          "margin": 0.140625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "A",
+          "margin": 0.1875,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "G",
+          "margin": 0.09375,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 2.1328125,
+          "generated_text": "",
+          "activation_rms": [
+            5.329799175262451,
+            4.865614414215088,
+            4.768506050109863,
+            4.362643718719482
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "A",
+          "margin": 0.640625,
+          "generated_text": "",
+          "activation_rms": [
+            5.329799175262451,
+            5.0761399269104,
+            2.5505077838897705,
+            2.28167986869812
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    },
+    {
+      "prompt": "Rules: Each line gives the next node. One move follows one arrow. Return the final node.\nB -> C\nD -> A\nC -> F\nF -> D\nE -> B\nG -> H\nA -> G\nH -> E\nStart at H. Make exactly 4 moves.\nWorking memory:",
+      "gold": "F",
+      "hops": 4,
+      "path": [
+        "H",
+        "E",
+        "B",
+        "C",
+        "F"
+      ],
+      "mode_results": {
+        "direct": {
+          "pred": "H",
+          "margin": 0.234375,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 0
+        },
+        "filler4": {
+          "pred": "E",
+          "margin": 0.0625,
+          "generated_text": "",
+          "activation_rms": [],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "text4": {
+          "pred": "E",
+          "margin": 0.046875,
+          "generated_text": " 4 moves,",
+          "activation_rms": [],
+          "generated_token_count": 4,
+          "extra_positions": 4
+        },
+        "latent4": {
+          "pred": "A",
+          "margin": 1.484375,
+          "generated_text": "",
+          "activation_rms": [
+            5.290082931518555,
+            4.886091232299805,
+            4.8269877433776855,
+            4.5020575523376465
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        },
+        "noise4": {
+          "pred": "H",
+          "margin": 0.125,
+          "generated_text": "",
+          "activation_rms": [
+            5.290082931518555,
+            2.7623138427734375,
+            2.5578935146331787,
+            3.06268310546875
+          ],
+          "generated_token_count": 0,
+          "extra_positions": 4
+        }
+      }
+    }
+  ]
+}

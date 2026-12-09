@@ -1,0 +1,133 @@
+{
+  "adapter_sha256": "709583ca7d6a9cc887ce6d5340034903c8c4e6d6524515e08ffb26bf65504653",
+  "adapter_long_sha256": "c0fa2ba105ee5b0dfbe4e860e7529200f67d36d642b9c227c3d89e299733c121",
+  "adapter_long_soft_sha256": "17dd55b177481366b6bb9d483aa6d41ed232a0d7a6c59b4857429f6f0b971308",
+  "contrasts": {
+    "trained_soft_vs_untrained_soft": {
+      "trained_soft": 52,
+      "untrained_soft": 49,
+      "gained": 6,
+      "lost": 3,
+      "p": 0.5078125
+    },
+    "trained_rerendered_400_vs_untrained_soft": {
+      "trained_rerendered_400": 57,
+      "untrained_soft": 49,
+      "gained": 11,
+      "lost": 3,
+      "p": 0.057373046875
+    },
+    "trained_list_vs_untrained_list": {
+      "trained_list": 93,
+      "untrained_list": 65,
+      "gained": 29,
+      "lost": 1,
+      "p": 5.774199962615967e-08
+    },
+    "trained_list_vs_untrained_list_two_pass": {
+      "trained_list": 93,
+      "untrained_list_two_pass": 90,
+      "gained": 5,
+      "lost": 2,
+      "p": 0.453125
+    },
+    "trained_list_vs_trained_soft": {
+      "trained_list": 93,
+      "trained_soft": 52,
+      "gained": 42,
+      "lost": 1,
+      "p": 1.000444171950221e-11
+    },
+    "trained_list_vs_ceiling": {
+      "trained_list": 93,
+      "ceiling": 93,
+      "gained": 3,
+      "lost": 3,
+      "p": 1.0
+    },
+    "trained_rerendered_1600_vs_untrained_soft": {
+      "trained_rerendered_1600": 85,
+      "untrained_soft": 49,
+      "gained": 38,
+      "lost": 2,
+      "p": 1.4933903003111482e-09
+    },
+    "trained_rerendered_1600_vs_untrained_even_blend": {
+      "trained_rerendered_1600": 85,
+      "untrained_even_blend": 68,
+      "gained": 24,
+      "lost": 7,
+      "p": 0.003326892852783203
+    },
+    "trained_rerendered_1600_vs_untrained_list": {
+      "trained_rerendered_1600": 85,
+      "untrained_list": 65,
+      "gained": 23,
+      "lost": 3,
+      "p": 8.797645568847656e-05
+    },
+    "trained_rerendered_1600_vs_untrained_list_two_pass": {
+      "trained_rerendered_1600": 85,
+      "untrained_list_two_pass": 90,
+      "gained": 5,
+      "lost": 10,
+      "p": 0.3017578125
+    },
+    "trained_rerendered_1600_vs_trained_list": {
+      "trained_rerendered_1600": 85,
+      "trained_list": 93,
+      "gained": 1,
+      "lost": 9,
+      "p": 0.021484375
+    },
+    "trained_rerendered_1600_vs_trained_rerendered_400": {
+      "trained_rerendered_1600": 85,
+      "trained_rerendered_400": 57,
+      "gained": 29,
+      "lost": 1,
+      "p": 5.774199962615967e-08
+    },
+    "trained_soft_1600_vs_trained_soft": {
+      "trained_soft_1600": 70,
+      "trained_soft": 52,
+      "gained": 20,
+      "lost": 2,
+      "p": 0.00012111663818359375
+    },
+    "trained_soft_1600_vs_untrained_soft": {
+      "trained_soft_1600": 70,
+      "untrained_soft": 49,
+      "gained": 24,
+      "lost": 3,
+      "p": 4.9233436584472656e-05
+    },
+    "trained_soft_1600_vs_untrained_even_blend": {
+      "trained_soft_1600": 70,
+      "untrained_even_blend": 68,
+      "gained": 17,
+      "lost": 15,
+      "p": 0.860050065908581
+    },
+    "trained_rerendered_1600_vs_trained_soft_1600": {
+      "trained_rerendered_1600": 85,
+      "trained_soft_1600": 70,
+      "gained": 17,
+      "lost": 2,
+      "p": 0.000728607177734375
+    },
+    "trained_soft_1600_vs_untrained_list_two_pass": {
+      "trained_soft_1600": 70,
+      "untrained_list_two_pass": 90,
+      "gained": 5,
+      "lost": 25,
+      "p": 0.00032491423189640045
+    },
+    "trained_soft_1600_vs_trained_list": {
+      "trained_soft_1600": 70,
+      "trained_list": 93,
+      "gained": 1,
+      "lost": 24,
+      "p": 1.5497207641601562e-06
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "prior_sha256": "a59aabc3cafb38488905c88749154e629bb2dc10f9256b707eb91f66c75aadf2",
+  "gate": {
+    "text_min_per_lane": 48,
+    "passed": false
+  },
+  "status": "not run",
+  "reason": "Matched text one-hop gate failed; do not train recurrence against this benchmark."
+}

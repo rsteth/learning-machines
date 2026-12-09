@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neuralese · two frozen models</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f1eb;--fg:#25251f;--dim:#5b5d52;--line:#c3c6b7;--green:#1a6c56;--blue:#275aaa;--rust:#a54423}
+@media(prefers-color-scheme:dark){:root{--bg:#151815;--fg:#eeefe7;--dim:#b8bdad;--line:#50584b;--green:#7cdbb2;--blue:#9abbff;--rust:#ffab80}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);margin:0;font:16px/1.6 system-ui,sans-serif}main{max-width:900px;padding:28px 24px 72px;margin:auto}h1{font-size:clamp(38px,8vw,72px);line-height:1.02;margin:.7rem 0 .8rem;letter-spacing:-.065em}h2{font-size:22px;margin:1.8rem 0 .5rem}p{max-width:72ch;margin:.45rem 0 1rem}small,.note{color:var(--dim)}.mono,label,button,summary{font-family:ui-monospace,monospace}label{display:block;color:var(--dim)}.kicker{border-bottom:1px solid var(--line);padding-bottom:8px;font-size:13px;letter-spacing:.08em;color:var(--green)}.lanes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.lanes button{border:1px solid var(--line);border-radius:4px;padding:6px 12px;background:none;color:var(--fg);font-size:14px;cursor:pointer}.lanes button[aria-pressed=true]{border:2px solid var(--green);padding:5px 11px;color:var(--green)}select{background:var(--bg);color:var(--fg);padding:7px;max-width:100%}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font:14px/1.5 ui-monospace,monospace}.box{border:1px solid var(--line);padding:12px;min-height:104px}.box span{display:block;color:var(--green);margin-bottom:6px}.wires{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.step{border-left:3px solid var(--blue);padding-left:12px}.step.v{border-color:var(--rust)}.barrow{display:grid;grid-template-columns:112px 1fr 100px;gap:8px;align-items:center;margin:.28rem 0;font-size:13px}.track{height:15px;background:transparent;border-bottom:1px solid var(--line)}.bar{height:12px;background:var(--blue)}.gold .bar{background:var(--green)}.gold{font-weight:700;color:var(--green)}.scores{max-width:600px}pre{white-space:pre-wrap;font:13px/1.4 ui-monospace,monospace;max-height:250px;overflow:auto;border:1px solid var(--line);padding:12px}.heat{display:block;width:min(100%,400px);image-rendering:pixelated;height:auto;border:1px solid var(--line)}.stat{display:grid;grid-template-columns:minmax(160px,1fr) 1fr;max-width:520px;border-bottom:1px solid var(--line);padding:3px 0}.source a{color:var(--blue)}.note{font-size:13px}.results{margin-bottom:1.2rem}@media(max-width:570px){main{padding:20px 16px 40px}.flow{grid-template-columns:1fr;gap:6px}.box{min-height:0}.wires{grid-template-columns:1fr}.barrow{grid-template-columns:80px 1fr 80px}}
+</style></head><body><main>
+<div class="kicker mono">RESEARCH NOTE / 01 &nbsp; · &nbsp; MAC PILOT</div>
+<h1>What goes down the wire?</h1>
+<p>One frozen model reads a Python candidate. A second, from a different family, ranks the original task description without seeing the answer key. Switch dialects to inspect exactly what each path sends.</p>
+<p class="note" id="meta"></p>
+<div class="lanes" id="lanes" aria-label="Message dialect"></div>
+<div class="flow"><div class="box"><span>01 · Sender</span>SmolLM2 reads the candidate.</div><div class="box"><span>02 · Channel</span><div id="bridge"></div></div><div class="box"><span>03 · Receiver</span>Qwen ranks by how unsurprising the task description is given the message.</div></div>
+<h2>Replay a held-out example</h2><label for="case">Benchmark task</label><select id="case"></select><p id="query"></p>
+<div class="wires"><div class="step"><b>English for the true candidate</b><p id="english"></p></div><div class="step v"><b>Vector trace, true candidate</b><p class="note">Actual pre-RoPE K/V RMS, receiver layer × slot. Color shows magnitude, not meaning. Low to high within this example.</p><canvas class="heat" id="heat" role="img" aria-label="Per-layer per-slot RMS heatmap"></canvas></div></div>
+<h2>Candidate ranking</h2><p class="note" id="ranknote"></p><div id="rank" class="scores" aria-live="polite"></div>
+<details><summary>Show true candidate code (inert, never executed)</summary><pre id="code"></pre></details>
+<h2>All tasks</h2><div id="metrics" class="results"></div>
+<p id="diagnostic"></p><p class="note" id="wire"></p>
+<p class="source">This adapts <a href="https://github.com/Ayan-Bandyopadhyay/neuralese-swarms">Neuralese Swarms</a> to two frozen Mac-sized models and a ridge-fitted adapter. It does not reproduce their 64-slot translator or A100 timings. The vision extension is separate: <a href="https://github.com/frnsco/constellation">Constellation</a> is evidence about sensory inputs to a text model, not proof that text models can steer a diffusion renderer via vectors.</p>
+</main>
+<script type="application/json" id="data">EMBED_RESULTS_HERE</script><script>
+"use strict";
+const d=JSON.parse(document.querySelector('#data').textContent), $=id=>document.getElementById(id);
+const methods={english:['English','Generated English description only.'],vector:['Vectors','Sender activations → layerwise ridge → K/V slots in Qwen’s attention cache. No sender text.'],hybrid:['Hybrid','Same K/V slots, then the same generated English description.'],shuffled_vector:['Shuffled vectors','Another candidate’s K/V slots go to the receiver. No sender text.'],english_shuffled_vectors:['English + wrong vectors','Same English, wrong candidate’s K/V. Tests whether any extra cache helps.'],raw:['Raw code','Verbatim candidate text in the receiver, a reference, not a communication result.'],lexical:['Word overlap','Simple shared words, no receiver scoring.'],empty:['No message','Every candidate ties; tie-break is position.']};
+let m="hybrid";
+function make(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt??'';if(cls)n.className=cls;return n}
+Object.keys(methods).forEach(k=>{const b=make('button',methods[k][0]);b.type="button";b.dataset.lane=k;b.onclick=()=>{m=k;draw()};$('lanes').append(b)})
+d.examples.forEach((x,i)=>{const o=make('option','MBPP '+x.id);o.value=i;$('case').append(o)})
+$('case').onchange=draw;
+function draw(){
+ const e=d.examples[+$('case').value];$('bridge').textContent=methods[m][1];for(const b of $('lanes').children)b.setAttribute('aria-pressed',b.dataset.lane===m);
+ $('query').textContent=e.query;$('english').textContent=e.english[e.gold]||'(empty sender output)';$('code').textContent=e.selected_source;
+ const ar=e.slots_by_layer||[], c=$('heat');
+ if(ar.length){c.width=ar[0].length;c.height=ar.length;const max=Math.max(...ar.flat()),ctx=c.getContext('2d');
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const t=ar[y][x]/Math.max(max,1e-9);ctx.fillStyle='hsl('+Math.round(220-190*t)+' 62% '+Math.round(31+30*t)+'%)';ctx.fillRect(x,y,1,1)}}
+ else{c.width=1;c.height=1}
+ const vals=e.scores[m], upper=Math.max(...vals),lower=Math.min(...vals);
+ $('ranknote').textContent='Lower is better. Bar lengths are scaled only within this example and dialect. The true source is marked.';
+ const rows=vals.map((s,i)=>({s,i})).sort((a,b)=>a.s-b.s||a.i-b.i);
+ $('rank').replaceChildren(...rows.map(({s,i},r)=>{const row=make('div',null,'barrow'+(i===e.gold?' gold':'')),track=make('div',null,'track'),bar=make('div',null,'bar');bar.style.width=(15+85*(upper-s)/Math.max(upper-lower,1e-8))+'%';track.append(bar);row.append(make('span','#'+(r+1)+' · '+e.candidates[i]),track,make('span',s.toFixed(3)+(i===e.gold?' ✓':'')));return row}));
+}
+$('meta').textContent=d.examples.length+' held-out '+d.settings.variant+' MBPP tasks · '+d.settings.choices+' candidates each · '+d.settings.slots+' slots · '+d.device+' '+d.dtype;
+for(const [k,v] of Object.entries(d.stats)){const row=make('div',null,'stat');row.append(make('span',methods[k][0]),make('span',v.hits+'/'+v.n+' hit@1 · MRR '+v.mean_reciprocal_rank.toFixed(2)));$('metrics').append(row)}
+$('wire').textContent='Bytes per candidate: '+Math.round(d.wire_text_mean_utf8_bytes)+' average English UTF-8; '+d.wire_vector_bytes_per_candidate.toLocaleString()+' for the full translated cache in memory (no compression or framing). The smaller text payload can still cost more to generate.';
+if(d.diagnostic)$('diagnostic').textContent='Diagnostic: Qwen’s own compressed cache, at the same slot count, hit '+d.diagnostic.hits+'/'+d.diagnostic.n+'. That is not a two-model transfer.';
+draw();
+</script></body></html>

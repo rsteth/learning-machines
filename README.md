@@ -9,7 +9,9 @@ Small, self-contained experiments for understanding machine learning. Mechanics 
 
 3. [How many dimensions does a movement need?](experiments/manifolds/README.md) — rigid bimanual constraints, cost fields and a fitted skill representation.
 
-Requires Node.js 18 or newer, no dependencies or model downloads.
+4. [Can LLMs talk to each other in vectors?](experiments/vectors/README.md) — two frozen models hand work to each other as vectors instead of words. A measured experiment.
+
+Studies 1 to 3 require Node.js 18 or newer, with no dependencies or model downloads. Study 4 needs Python 3.11, PyTorch and about 3.8 GB of model weights; its [README](experiments/vectors/README.md) has the commands.
 
 ```sh
 npm test
@@ -18,12 +20,12 @@ npm run experiment
 npm run experiment:manifolds
 ```
 
-These entries are teaching illustrations, not actual model experiments or benchmarks. The token study includes verified tokenizer examples; everything after the token IDs is hand-authored, and each number is computed from the step before it. Future measured experiments should include their dataset, seed, environment and results, and be labelled separately.
+Studies 1 to 3 are teaching illustrations, not actual model experiments or benchmarks. The token study includes verified tokenizer examples; everything after the token IDs is hand-authored, and each number is computed from the step before it. Study 4 is a measured experiment: its numbers come from running real models, and its README gives the dataset, seeds, environment and results. Future measured experiments should do the same and be labelled separately.
 
-Each experiment gets its own folder, runnable entry point, assumptions, sources and tests. No shared framework is required.
+Each experiment gets its own folder, runnable entry point, assumptions and sources, and the teaching illustrations have tests. No shared framework is required.
 
 Every entry follows the [standards](STANDARDS.md) for its page and for its folder here.
 
 ## License
 
-Original mechanics, tests, synthetic fixtures and documentation are [MIT licensed](LICENSE). The three copied upstream JSON snapshots retain Apache-2.0 licensing and are explicitly excluded from MIT; see [third-party notices](THIRD_PARTY_NOTICES.md) for attribution, license texts and provenance.
+Original mechanics, tests, synthetic fixtures and documentation are [MIT licensed](LICENSE). The three copied upstream JSON snapshots retain Apache-2.0 licensing, and the three files in study 4 that carry MBPP task text retain CC BY 4.0; all six are explicitly excluded from MIT. See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution, license texts and provenance.
