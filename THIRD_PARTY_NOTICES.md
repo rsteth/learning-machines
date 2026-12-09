@@ -27,3 +27,25 @@ The config's `auto_map` fields are inert text in our JSON checks. Do not load th
 snapshots through a model loader or enable upstream remote code as part of this
 teaching experiment. The two documented Node commands run only local code and
 require no model downloads, dependencies, credentials or network access.
+
+# MBPP task text
+
+Three files under `experiments/vectors/` carry task descriptions and programs from
+MBPP (Mostly Basic Python Problems): `mbpp-stripped.json`, `smoke.json` and
+`viewer.html`. They are not covered by this repository's MIT license.
+
+- Source: Google Research, sanitized MBPP, at the revision recorded in
+  `experiments/vectors/mbpp.revision`:
+  https://github.com/google-research/google-research/tree/master/mbpp
+- Authors: Jacob Austin and others, "Program Synthesis with Large Language Models",
+  2021, https://arxiv.org/abs/2108.07732
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode. The
+  upstream repository's README states that all datasets in it are released under
+  this license.
+- Changes: the programs are shown with identifiers normalized (local variables,
+  functions and arguments renamed, literal docstrings removed), beside model
+  scores and model-written summaries.
+
+The two models the experiment runs, HuggingFaceTB/SmolLM2-360M-Instruct and
+Qwen/Qwen2.5-1.5B-Instruct, are Apache-2.0 per their model cards. `fetch.py`
+downloads them at pinned revisions; no weights are stored in this repository.

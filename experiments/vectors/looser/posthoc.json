@@ -1,0 +1,98 @@
+{
+  "note": "Unplanned comparisons, chosen after the results were seen. Treat as description, not confirmation.",
+  "bridges_sha256": "e08aa4e28980c510b7f409714bc31e53cd28e8f9c17085b913a86fe387d53d9d",
+  "sweep_sha256": "e6c14963bc07da167978cda50a94623bb796a58f7e4acb172c41d9739d9a1c2a",
+  "contrasts": {
+    "kv_high_vs_stdlib2000_kv": {
+      "kv_high": 145,
+      "stdlib2000_kv": 104,
+      "kv_high_only": 72,
+      "stdlib2000_kv_only": 31,
+      "p": 6.59633262692302e-05
+    },
+    "kv_high_vs_mbpp96_kv": {
+      "kv_high": 145,
+      "mbpp96_kv": 117,
+      "kv_high_only": 67,
+      "mbpp96_kv_only": 39,
+      "p": 0.008416993570533994
+    },
+    "kv_trained_vs_mbpp96_kv": {
+      "kv_trained": 146,
+      "mbpp96_kv": 117,
+      "kv_trained_only": 74,
+      "mbpp96_kv_only": 45,
+      "p": 0.00996632433799527
+    },
+    "kv_trained_vs_kv_high": {
+      "kv_trained": 146,
+      "kv_high": 145,
+      "kv_trained_only": 63,
+      "kv_high_only": 62,
+      "p": 1.0
+    },
+    "own_soft_vs_soft_ridge": {
+      "own_soft": 59,
+      "soft_ridge": 48,
+      "own_soft_only": 39,
+      "soft_ridge_only": 28,
+      "p": 0.22154872964481115
+    },
+    "kv_trained_vs_english_20": {
+      "kv_trained": 146,
+      "english_20": 121,
+      "kv_trained_only": 73,
+      "english_20_only": 48,
+      "p": 0.02870319917373694
+    },
+    "kv_trained_vs_english_40": {
+      "kv_trained": 146,
+      "english_40": 168,
+      "kv_trained_only": 46,
+      "english_40_only": 68,
+      "p": 0.048724686398681945
+    },
+    "kv_trained_vs_own_8": {
+      "kv_trained": 146,
+      "own_8": 152,
+      "kv_trained_only": 52,
+      "own_8_only": 58,
+      "p": 0.6337556480191584
+    },
+    "kv_high_vs_english_20": {
+      "kv_high": 145,
+      "english_20": 121,
+      "kv_high_only": 69,
+      "english_20_only": 45,
+      "p": 0.03077632385440321
+    },
+    "kv_high_vs_english_40": {
+      "kv_high": 145,
+      "english_40": 168,
+      "kv_high_only": 46,
+      "english_40_only": 69,
+      "p": 0.03975050512654258
+    },
+    "kv_high_vs_own_8": {
+      "kv_high": 145,
+      "own_8": 152,
+      "kv_high_only": 48,
+      "own_8_only": 55,
+      "p": 0.5546010666648742
+    },
+    "stdlib2000_kv_vs_english_10": {
+      "stdlib2000_kv": 104,
+      "english_10": 91,
+      "stdlib2000_kv_only": 61,
+      "english_10_only": 48,
+      "p": 0.25028200469192174
+    },
+    "stdlib2000_kv_vs_english_20": {
+      "stdlib2000_kv": 104,
+      "english_20": 121,
+      "stdlib2000_kv_only": 43,
+      "english_20_only": 60,
+      "p": 0.11446824201255824
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Fetched by fetch.py from the pinned public sources; not kept in Git
+models/
+mbpp.json
+looser/stdlib-corpus.json
+
+# Scratch output
+*.tmp
+*-smoke.json

@@ -1,0 +1,7 @@
+yes/no token lens 1 1
+short present said yes 96 / 96  missing said no 11 / 48  margin medians present/missing 3.03 1.52
+   best single threshold acc 0.917 at 2.34
+shots present said yes 89 / 96  missing said no 42 / 48  margin medians present/missing 0.69 -0.76
+   best single threshold acc 0.91 at -0.06
+keys present said yes 96 / 96  missing said no 41 / 48  margin medians present/missing 1.88 -0.76
+   best single threshold acc 1.0 at 0.47

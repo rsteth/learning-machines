@@ -1,0 +1,8 @@
+rule GATE min 0.79 sum 9.17 {'hard_both_x': 1.0, 'hard_both_y': 0.96, 'hard_x_only': 0.96, 'hard_y_only': 0.92, 'list2pass_both_x_first': 0.92, 'list2pass_both_y_first': 0.96, 'list2pass_x_only_x_first': 0.92, 'list2pass_x_only_y_first': 0.79, 'list2pass_y_only_x_first': 0.92, 'list2pass_y_only_y_first': 0.83}
+   membership {'both': (46, 48), 'x_only': (41, 48), 'y_only': (44, 48)}
+  sender qwen lanes {'hard': (16, [3, 11]), 'list': (18, [5, 11]), 'oracle': (24, [11, 11]), 'soft': (16, [3, 11]), 'soft_top2_equal': (20, [11, 11]), 'soft_rolled': (4, [3, 11]), 'floor': (4, [1, 11]), 'list2pass': (22, [11, 11])}
+  sender smol lanes {'hard': (13, [5, 16]), 'list': (16, [8, 16]), 'oracle': (24, [16, 16]), 'soft': (15, [7, 16]), 'soft_top2_equal': (11, [7, 16]), 'soft_rolled': (3, [3, 16]), 'floor': (4, [3, 16]), 'list2pass': (12, [6, 16])}
+shots GATE min 0.79 sum 9.38 {'hard_both_x': 1.0, 'hard_both_y': 1.0, 'hard_x_only': 1.0, 'hard_y_only': 0.96, 'list2pass_both_x_first': 0.92, 'list2pass_both_y_first': 1.0, 'list2pass_x_only_x_first': 0.92, 'list2pass_x_only_y_first': 0.79, 'list2pass_y_only_x_first': 0.92, 'list2pass_y_only_y_first': 0.88}
+   membership {'both': (46, 48), 'x_only': (41, 48), 'y_only': (44, 48)}
+  sender qwen lanes {'hard': (14, [1, 11]), 'list': (17, [4, 11]), 'oracle': (24, [11, 11]), 'soft': (14, [1, 11]), 'soft_top2_equal': (21, [11, 11]), 'soft_rolled': (3, [3, 11]), 'floor': (5, [2, 11]), 'list2pass': (22, [11, 11])}
+  sender smol lanes {'hard': (11, [3, 16]), 'list': (14, [6, 16]), 'oracle': (24, [16, 16]), 'soft': (12, [4, 16]), 'soft_top2_equal': (11, [6, 16]), 'soft_rolled': (4, [4, 16]), 'floor': (5, [3, 16]), 'list2pass': (11, [5, 16])}
