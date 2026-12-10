@@ -30,7 +30,7 @@ Each entry is one of two kinds, and several rules below depend on which:
 ### Figures
 
 10. A figure is a drawing, chart or interactive panel the prose explains. Controls, readouts and question cards are not figures.
-11. Every figure has a label above it, `fig. NN / title`, and a caption below it.
+11. Every figure has a label above it, `fig. NN / title`. A caption below it is optional, for a note the prose does not give.
 12. Figure numbers start at 01 and run in order down the page. A hero figure is fig. 01.
 13. Prose that points at a figure uses its number.
 
