@@ -1,6 +1,6 @@
 # Learning Machines
 
-Small, self-contained experiments for understanding machine learning. Mechanics and evidence live here; the companion website owns the writing, layout and controls.
+Small, self-contained experiments for understanding machine learning. Mechanics, evidence and series standards live here. The companion website serves the finished articles and owns the site-specific controls. Generated article prose and layout are not edited in either public checkout; ask the author for the current authoring source.
 
 ## Studies
 
@@ -25,6 +25,10 @@ Studies 1 to 3 are teaching illustrations, not actual model experiments or bench
 Each experiment gets its own folder, runnable entry point, assumptions and sources, and the teaching illustrations have tests. No shared framework is required.
 
 Every entry follows the [standards](STANDARDS.md) for its page and for its folder here.
+
+## Historical drafts
+
+The `draft/shape-of-uncertainty` branch archives the early cyclic-world pilot associated with the separate website draft. Its series numbering predates the published list above: it is evidence, not the current article index or a continuation plan. Use the current research handoff before extending the work.
 
 ## License
 

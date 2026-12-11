@@ -1,6 +1,6 @@
 # Standards
 
-Rules every Learning Machines entry follows, on the page and in this repo. The pages themselves live in the website's own repository; the rules are kept here because this is the one place all the entries share.
+Rules every Learning Machines entry follows, on the page and in this repo. Finished pages are served by the companion website; the rules are kept here because all entries share them. For where to make edits, see [AGENTS.md](AGENTS.md).
 
 Each entry is one of two kinds, and several rules below depend on which:
 
